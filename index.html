@@ -1,0 +1,500 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Tonga Fish ID — Guide, Quizzes & Tongan Names</title>
+<style>
+:root{--bg:#eef3f8;--card:#fff;--text:#10243e;--muted:#56687d;--line:#dbe4ef;--accent:#0f6cbd;--accent2:#0a5a9c;--ok:#117a37;--bad:#b42318;--warn:#8a5a00;--sea:#0f7183;--abyss:#06171d;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--serif:"Iowan Old Style",Georgia,serif}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text)}
+a{color:inherit}
+/* nav */
+.topnav{position:sticky;top:0;z-index:30;background:var(--abyss);color:#dfeeeb}
+.topnav-in{max-width:1180px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.brand{font-weight:800;letter-spacing:.02em}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tabs button{font:inherit;font-size:14px;padding:7px 13px;border:1px solid rgba(255,255,255,.16);background:transparent;color:#cfe6e4;border-radius:999px;cursor:pointer}
+.tabs button:hover{background:rgba(255,255,255,.08)}
+.tabs button.on{background:#0f7183;border-color:#0f7183;color:#fff}
+.langbtn{margin-left:auto;font:inherit;font-size:13px;padding:7px 12px;border:1px solid rgba(255,255,255,.25);background:transparent;color:#dfeeeb;border-radius:10px;cursor:pointer}
+.wrap{max-width:1180px;margin:18px auto;padding:0 16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 2px 10px rgba(16,36,62,.05)}
+.instr{padding:13px 16px;margin-bottom:16px;font-size:14px;line-height:1.5}
+.instr .t{color:var(--muted)}
+.instr .to{margin-top:8px;padding-top:8px;border-top:1px dashed var(--line);color:#3a5566;font-style:italic}
+.instr .to .flag{display:block;margin-top:4px;font-size:11.5px;color:var(--muted);font-style:normal}
+.view{display:none}
+.view.on{display:block}
+/* quiz */
+.qgrid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(260px,.7fr);gap:18px}
+@media (max-width:860px){.qgrid{grid-template-columns:1fr}}
+.imgbox{position:relative;aspect-ratio:16/10;background:#d8e8f6;border-bottom:1px solid var(--line);overflow:hidden;border-radius:16px 16px 0 0}
+.imgbox img{width:100%;height:100%;object-fit:cover;display:block}
+.badge{position:absolute;top:12px;background:rgba(255,255,255,.92);border:1px solid rgba(16,36,62,.1);border-radius:999px;padding:5px 10px;font-size:12px;font-weight:600}
+.badge.left{left:12px}.badge.right{right:12px;font-family:var(--mono);font-weight:500}
+.content{padding:16px}
+.prompt-title{font-weight:700;margin-bottom:6px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+input[type=text]{flex:1 1 380px;padding:13px 15px;border-radius:13px;border:1px solid var(--line);font-size:16px}
+input[type=text]:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:transparent}
+button.act{border:0;background:var(--accent);color:#fff;border-radius:13px;padding:12px 16px;font-size:15px;font-weight:600;cursor:pointer}
+button.act:hover{background:var(--accent2)}
+button.ghost{background:#fff;color:var(--text);border:1px solid var(--line);border-radius:13px;padding:11px 14px;font-size:14px;font-weight:600;cursor:pointer}
+button.ghost:hover{background:#f5f9ff}
+button.ghost:disabled{opacity:.45;cursor:default}
+.feedback{margin-top:12px;border-radius:13px;padding:12px 14px;font-weight:600;display:none}
+.feedback.ok{display:block;background:#edf8f0;color:var(--ok);border:1px solid #b7e1c4}
+.feedback.bad{display:block;background:#fff1f1;color:var(--bad);border:1px solid #ffd0d0}
+.feedback.warn{display:block;background:#fff8e7;color:var(--warn);border:1px solid #f7dfa6}
+.answer,.hint{display:none;margin-top:13px;border:1px solid var(--line);border-radius:13px;background:#f8fbff;padding:14px}
+.answer.show,.hint.show{display:block}
+.answer .big{font-size:22px;font-weight:800;font-family:var(--serif)}
+.answer .lvl{margin-top:2px;font-family:var(--mono);font-size:12px;color:var(--sea);text-transform:uppercase;letter-spacing:.08em}
+.answer .sp{margin-top:8px;font-family:var(--serif);font-style:italic;color:var(--text)}
+.answer .acc{margin-top:4px;font-size:12.5px;color:var(--muted)}
+.muted{color:var(--muted)}.small{font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:10px;margin-top:14px}
+.stat{border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center;background:#fbfdff}
+.stat .label{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.stat .value{font-size:20px;font-weight:800;margin-top:2px}
+.bar{height:9px;background:#e6eef7;border-radius:999px;overflow:hidden;margin-top:14px}.bar>div{height:100%;background:linear-gradient(90deg,var(--accent),#27a0ff);width:0%}
+.fam{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;max-height:132px;overflow:auto}
+.pill{border-radius:999px;padding:6px 10px;background:#eef4fb;border:1px solid var(--line);font-size:12px;cursor:pointer;white-space:nowrap}
+.pill.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+h1{margin:0 0 4px;font-size:22px}
+/* guide gallery */
+.gbar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+.search{position:relative}
+.search input{width:250px;max-width:60vw;padding:9px 12px 9px 32px;border:1px solid var(--line);border-radius:10px;font-size:14px}
+.search::before{content:"⌕";position:absolute;left:11px;top:50%;transform:translateY(-50%);color:var(--muted)}
+.toggle{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff}
+.toggle button{font:inherit;font-family:var(--mono);font-size:12px;padding:8px 14px;border:0;background:#fff;color:var(--sea);cursor:pointer}
+.toggle button.on{background:var(--sea);color:#fff}.toggle button+button{border-left:1px solid var(--line)}
+.gnote{margin-left:auto;font-family:var(--mono);font-size:12px;color:var(--sea)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:16px}
+@media (max-width:520px){.grid{grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px}}
+.gcard{background:#fff;border:1px solid var(--line);border-radius:13px;overflow:hidden}
+.gwrap{position:relative;aspect-ratio:4/3;background:#dfeae8;cursor:pointer}
+.gwrap img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .3s}
+.gwrap img.show{opacity:1}
+.grank{position:absolute;top:8px;left:8px;font-family:var(--mono);font-size:11px;color:#fff;background:rgba(6,23,29,.72);padding:2px 7px;border-radius:7px}
+.gsrc{position:absolute;left:8px;bottom:8px;font-family:var(--mono);font-size:9px;color:#fff;background:rgba(6,23,29,.6);padding:2px 6px;border-radius:6px}
+.gcap{padding:10px 11px 12px}
+.gbinom{font-family:var(--serif);font-style:italic;font-size:14px;display:block}
+.gfam{display:block;margin-top:3px;font-size:12px;color:var(--muted);font-family:var(--serif);font-style:italic}
+.gabund{display:inline-block;margin-top:7px;font-family:var(--mono);font-size:11.5px;color:var(--sea);background:#eef7f6;border:1px solid var(--line);border-radius:7px;padding:2px 7px}
+.plate{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;border-bottom:2px solid var(--text);padding:16px 0 6px;margin-bottom:4px}
+.plate .latin{font-weight:800;text-transform:uppercase;letter-spacing:.05em;font-size:22px}
+.plate .common{font-family:var(--serif);font-style:italic;color:var(--sea)}
+.plate .fmeta{margin-left:auto;font-family:var(--mono);font-size:11px;color:var(--muted);text-transform:uppercase}
+.genus-h{font-family:var(--serif);font-style:italic;margin:14px 0 9px;display:flex;gap:8px;align-items:center}
+.genus-h::after{content:"";flex:1;height:1px;background:var(--line)}
+.genus-h small{font-family:var(--mono);font-style:normal;font-size:10px;color:var(--muted)}
+/* settings */
+.setbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.setbar .search input{width:280px}
+.sfam{border:1px solid var(--line);border-radius:12px;margin-bottom:12px;overflow:hidden}
+.sfam>summary{list-style:none;cursor:pointer;padding:11px 14px;background:#f4f8fd;display:flex;gap:10px;align-items:center;font-weight:700}
+.sfam>summary::-webkit-details-marker{display:none}
+.sfam>summary .fc{color:var(--muted);font-weight:500;font-style:italic;font-family:var(--serif)}
+.sfam>summary .cnt{margin-left:auto;font-family:var(--mono);font-size:11px;color:var(--muted)}
+.srow{display:grid;grid-template-columns:1fr 200px;gap:10px;align-items:center;padding:8px 14px;border-top:1px solid var(--line2,#eef2f7)}
+.srow.lvl-family{background:#eef6ff}.srow.lvl-genus{background:#f7fbff;padding-left:24px}.srow.lvl-species{padding-left:40px}
+.srow .nm{font-size:14px}.srow .nm .sci{font-family:var(--serif);font-style:italic}
+.srow .tag{font-family:var(--mono);font-size:10px;color:var(--muted);text-transform:uppercase;margin-left:6px}
+.srow input{padding:8px 10px;border:1px solid var(--line);border-radius:9px;font-size:14px;width:100%}
+.srow input:focus{outline:2px solid var(--sea);outline-offset:1px;border-color:transparent}
+.hidden{display:none!important}
+footer{max-width:1180px;margin:0 auto;padding:8px 16px 50px;color:var(--muted);font-size:12px;line-height:1.6}
+code{background:#edf3f9;padding:2px 6px;border-radius:8px;font-family:var(--mono);font-size:12px}
+.irow{display:grid;grid-template-columns:58px 1fr auto;gap:10px;align-items:center;padding:8px 12px;border:1px solid var(--line);border-radius:12px;background:#fff;margin-bottom:8px}
+.irow.hidden{display:none!important}
+.ithumb{width:58px;height:44px;border-radius:8px;overflow:hidden;background:#e6eef7;display:flex;align-items:center;justify-content:center}
+.ithumb img{width:100%;height:100%;object-fit:cover}
+.ithumb .noimg{color:var(--muted);font-size:18px}
+.imeta .sci{font-family:var(--serif);font-style:italic}
+.iact{display:flex;gap:8px;align-items:center}
+.filebtn{font:inherit;font-size:13px;font-weight:600;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:#f5f9ff;cursor:pointer;white-space:nowrap}
+.filebtn:hover{background:#e9f2ff}
+.gtongan{display:block;margin-top:2px;font-size:12.5px;color:var(--sea)}.gtongan .tlab{color:var(--muted);font-weight:500}.gtongan b{font-weight:700}.gtongan .lvltag{margin-left:6px;font-weight:500;font-size:10px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-family:var(--mono)}
+.setup{max-width:920px;margin:0 auto}
+.setup-h{margin:2px 0 14px;font-size:20px}
+.setup-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:760px){.setup-grid{grid-template-columns:1fr}}
+.sfield{margin-bottom:14px}
+.slab{display:block;font-weight:700;font-size:13px;margin-bottom:8px}
+.segmented{display:inline-flex;border:1px solid var(--line);border-radius:12px;overflow:hidden;flex-wrap:wrap}
+.segmented button{font:inherit;font-size:14px;padding:9px 16px;border:0;background:#fff;color:var(--text);cursor:pointer;border-right:1px solid var(--line)}
+.segmented button:last-child{border-right:0}
+.segmented button.on{background:var(--sea);color:#fff}
+input[type=range]{width:100%;accent-color:var(--sea)}
+.switch{display:flex;align-items:center;gap:8px;font-size:14px;cursor:pointer}
+.switch input{width:18px;height:18px;accent-color:var(--sea)}
+.taxa{max-height:340px;overflow:auto;border:1px solid var(--line);border-radius:12px;padding:6px;margin-top:10px;background:#fbfdff}
+.taxfam{border-bottom:1px solid var(--line2,#eef2f7)}
+.taxfam>summary{list-style:none;display:flex;align-items:center;gap:8px;padding:8px;cursor:pointer}
+.taxfam>summary::-webkit-details-marker{display:none}
+.taxfam>summary::before{content:"\25b8";color:var(--muted);font-size:11px}
+.taxfam[open]>summary::before{content:"\25be"}
+.famchk{display:flex;align-items:center;gap:8px;flex:1}
+.famchk input,.genchk input{width:16px;height:16px;accent-color:var(--sea)}
+.taxfam>summary .cnt{margin-left:auto;font-family:var(--mono);font-size:11px;color:var(--muted)}
+.taxgen{padding:4px 8px 10px 30px;display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:4px 12px}
+.genchk{display:flex;align-items:center;gap:6px;font-size:13px}
+.genchk .sci{font-family:var(--serif);font-style:italic}
+.genchk.hidden,.taxfam.hidden{display:none!important}
+.setup-actions{display:flex;align-items:center;gap:12px;margin-top:16px}
+#imgbox{cursor:pointer}
+.brk{margin-top:8px;display:flex;flex-direction:column;gap:6px}.brow{display:grid;grid-template-columns:66px 1fr auto;gap:10px;align-items:baseline;padding:6px 10px;border:1px solid var(--line);border-radius:9px;background:#fff}.brow .blab{font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}.brow .bname{font-family:var(--serif);font-style:italic}.brow .bton{font-size:13px;color:var(--sea)}.brow .bton.none{color:var(--muted);font-style:italic}
+</style>
+</head>
+<body>
+<script>window.__BAKED_NAMES__={"species":{"Acanthurus triostegus":"Manini","Acanthurus lineatus":"Pone tuhi","Acanthurus guttatus":"Hapi","Acanthurus xanthopterus":"Palangi","Acanthurus thompsoni":"Palangi","Acanthurus pyroferus":"Palangi","Acanthurus olivaceus":"Palangi","Acanthurus nigroris":"Palangi","Acanthurus grammoptilus":"Palangi","Acanthurus dussumieri":"Palangi","Acanthurus albipectoralis":"Palangi","Acanthurus nigricauda":"Palangi","Naso lituratus":"Ume lei","Zebrasoma velifer":"Kilififisi","Zebrasoma scopas":"Pone","Chlorurus microrhinos":"Sikatoki","Scarus ghobban":"Aoaohina","Hipposcarus longiceps":"Aoaohina","Leptoscarus vaigiensis":"Ufu","Siganus spinus":"Oo","Siganus argenteus":"Maava","Siganus punctatus":"Pongongo","Cheilinus undulatus":"Tangafa","Lutjanus fulviflamma":"Fate","Lutjanus kasmira":"Havani","Lutjanus quinquelineatus":"Havani","Lutjanus fulvus":"Koangokula","Lutjanus gibbus":"Tangau","Lutjanus bohar":"Fangamea","Lutjanus biguttatus":"Fate","Lutjanus ehrenbergii":"Fate","Lutjanus carponotatus":"Fate","Lutjanus monostigma":"Fate","Aprion virescens":"Utu","Gymnocranius euanus":"Kulapo","Gymnocranius microdon":"Mu","Lethrinus harak":"Tanutanu","Lethrinus obsoletus":"Tanutanu","Lethrinus nebulosus":"Koango","Lethrinus olivaceus":"Mutukau","Sphyraena barracuda":"Ono","Sphyraena helleri":"Hapatu","Rastrelliger kanagurta":"Ngaa","Gymnosarda unicolor":"Valutonga","Scarus altipinnis":"Ngutulimu","Cheilinus chlorourus":"Lalafi","Cheilinus oxycephalus":"Lalafi","Cheilinus trilobatus":"Lalafi","Oxycheilinus celebicus":"Lalafi","Oxycheilinus digramma":"Lalafi","Oxycheilinus orientalis":"Lalafi","Oxycheilinus unifasciatus":"Lalafi","Caesio lunaris":"Huli","Caesio teres":"Huli","Pterocaesio digramma":"Huli","Pterocaesio tile":"Huli","Pterocaesio trilineata":"Huli"},"genus":{"Acanthurus":"Palangi","Ctenochaetus":"Pone","Naso":"Ume","Mulloidichthys":"Vete","Parupeneus":"Tukuleia","Thalassoma":"Meai","Cheilinus":"Lalafi","Oxycheilinus":"Lalafi","Hemigymnus":"Meai","Lutjanus":"Fate","Macolor":"Tukukumoana","Monotaxis":"Mu","Neoniphon":"Telekihi","Sargocentron":"Ta'a","Myripristis":"Matapula","Rastrelliger":"Ngaa","Gymnosarda":"Valutonga","Pterois":"Hohau","Scorpaenopsis":"Nofu","Diodon":"Sokisoki","Caesio":"Huli","Pterocaesio":"Huli"},"family":{"Acanthuridae":"Palangi","Scaridae":"Hohomo","Pomacanthidae":"Angelo","Labridae":"Meiai","Chaetodontidae":"Sifisifi","Nemipteridae":"Sigota","Kyphosidae":"Nue","Balistidae":"Humu","Tetraodontidae":"Teetee","Aulostomidae":"Totao","Epinephelidae":"Ngatala","Priacanthidae":"Mataheheva","Plotosidae":"Kopoa","Carangidae":"Lupo","Ostraciidae":"Momoa","Pinguipedidae":"Moheaho","Haemulidae":"Fotua","Carcharhinidae":"Anga","Fistulariidae":"Totao","Muraenidae":"Toke","Aetobatidae":"Fai","Caesionidae":"Huli"}};window.__BAKED_IMAGES__={};</script>
+
+<div class="topnav"><div class="topnav-in">
+  <div class="brand">🐟 Tonga Fish ID</div>
+  <nav class="tabs" id="tabs">
+    <button data-view="guide">Guide</button>
+    <button data-view="quiz" class="on">Quiz</button>
+  </nav>
+  <button class="langbtn" id="langBtn">lea faka-Tonga</button>
+</div></div>
+
+<div class="wrap">
+  <div class="card instr" id="instr"></div>
+
+  <!-- SETUP VIEW -->
+  <section id="view-setup" class="view on">
+    <div class="card content setup">
+      <h2 class="setup-h">Set up your quiz</h2>
+      <div class="setup-grid">
+        <div class="sfield">
+          <label class="slab">Quiz mode</label>
+          <div class="segmented" id="modeSel">
+            <button data-mode="species" class="on">Species</button>
+            <button data-mode="family">Family</button>
+            <button data-mode="genus">Genus</button>
+            <button data-mode="tongan">Tongan</button>
+          </div>
+          <div class="muted small" id="modeHint" style="margin-top:8px"></div>
+        </div>
+        <div class="sfield">
+          <label class="slab">Commonness filter</label>
+          <input type="range" id="commSlider" min="0" max="100" step="1" value="0"/>
+          <div class="muted small" id="commNote" style="margin-top:6px"></div>
+        </div>
+        <div class="sfield">
+          <label class="slab">Common names</label>
+          <label class="switch"><input type="checkbox" id="commonToggle" checked/> <span>Accept &amp; show English common names</span></label>
+        </div>
+      </div>
+      <div class="sfield" style="margin-top:2px">
+        <label class="slab">Families &amp; genera <span class="muted small" id="taxaNote"></span></label>
+        <div class="setbar">
+          <div class="search"><input id="taxaq" type="search" placeholder="Find a family or genus&hellip;" autocomplete="off"/></div>
+          <button class="ghost" id="allFamBtn">Select all</button>
+          <button class="ghost" id="noFamBtn">Clear all</button>
+        </div>
+        <div id="taxaList" class="taxa"></div>
+      </div>
+      <div class="setup-actions">
+        <button class="act" id="startBtn">Start quiz &#9656;</button>
+        <span class="gnote" id="startNote"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUIZ VIEW -->
+  <section id="view-quiz" class="view">
+    <div class="qgrid">
+      <div class="card">
+        <div class="imgbox" id="imgbox" title="Click the photo for another image"><img id="fishImage" alt="Fish photo"/><div class="badge left" id="familyBadge"></div><div class="badge right" id="sourceBadge"></div></div>
+        <div class="content">
+          <div class="prompt-title" id="promptTitle">Type the scientific name</div>
+          <div class="muted small" id="promptSub" style="margin-bottom:10px"></div>
+          <div class="row"><input id="guessInput" type="text" placeholder="type your answer" autocomplete="off"/><button class="act" id="checkBtn">Check</button></div>
+          <div class="feedback" id="feedbackBox"></div>
+          <div class="row" style="margin-top:12px">
+            <button class="ghost" id="backBtn">&#9666; Back</button>
+            <button class="ghost" id="hintBtn">Hint</button>
+            <button class="ghost" id="revealBtn">Reveal</button>
+            <button class="ghost" id="nextBtn">Skip &#9656;</button>
+            <button class="ghost" id="shuffleBtn">New deck</button>
+          </div>
+          <div class="hint" id="hintBox"></div>
+          <div class="answer" id="answerBox">
+            <div class="small muted">Answer</div>
+            <div class="big" id="answerName"></div>
+            <div class="lvl" id="answerLevel"></div>
+            <div class="sp" id="answerSpecies"></div>
+            <div class="brk" id="answerBreak" style="display:none"></div>
+            <div class="acc" id="answerAccept"></div>
+          </div>
+        </div>
+      </div>
+      <div class="card content">
+        <div style="font-weight:700">Progress</div>
+        <div class="stats">
+          <div class="stat"><div class="label">Remaining</div><div class="value" id="speciesPos">0</div></div>
+          <div class="stat"><div class="label">Mastered</div><div class="value" id="correctCount">0</div></div>
+          <div class="stat"><div class="label">Attempts</div><div class="value" id="attemptCount">0</div></div>
+          <div class="stat"><div class="label">Accuracy</div><div class="value" id="accuracy">0%</div></div>
+          <div class="stat"><div class="label">Best streak</div><div class="value" id="bestStreak">0</div></div>
+        </div>
+        <div class="bar"><div id="progressBar"></div></div>
+        <div style="margin-top:14px"><button class="ghost" id="setupBtn">&#9881; Change setup</button></div>
+        <div class="muted small" id="setupSummary" style="margin-top:8px"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GUIDE VIEW -->
+  <section id="view-guide" class="view">
+    <div class="gbar">
+      <div class="search"><input id="gq" type="search" placeholder="Filter species, genus, family…" autocomplete="off"/></div>
+      <div class="toggle"><button id="gCount" class="on">Count</button><button id="gFamily">Family</button></div>
+      <span class="gnote" id="gNote"></span>
+    </div>
+    <div id="gMain"></div>
+  </section>
+
+
+</div>
+<footer id="foot"></footer>
+
+<script>
+const SPECIES = [{"scientificName":"Pomacentrus callainus","family":"Pomacentridae","count":23134},{"scientificName":"Ctenochaetus striatus","family":"Acanthuridae","count":16661},{"scientificName":"Pomacentrus vaiuli","family":"Pomacentridae","count":10057},{"scientificName":"Chrysiptera taupou","family":"Pomacentridae","count":8261},{"scientificName":"Acanthurus nigrofuscus","family":"Acanthuridae","count":7130},{"scientificName":"Chromis viridis","family":"Pomacentridae","count":5625},{"scientificName":"Zebrasoma scopas","family":"Acanthuridae","count":5527},{"scientificName":"Pomacentrus imitator","family":"Pomacentridae","count":4628},{"scientificName":"Chromis chrysura","family":"Pomacentridae","count":4557},{"scientificName":"Pterocaesio digramma","family":"Caesionidae","count":4519},{"scientificName":"Pycnochromis vanderbilti","family":"Pomacentridae","count":4366},{"scientificName":"Stegastes lacrymatus","family":"Pomacentridae","count":4230},{"scientificName":"Chlorurus sordidus","family":"Scaridae","count":4179},{"scientificName":"Pomacentrus spilotoceps","family":"Pomacentridae","count":3965},{"scientificName":"Pycnochromis margaritifer","family":"Pomacentridae","count":3884},{"scientificName":"Pomacentrus maafu","family":"Pomacentridae","count":3512},{"scientificName":"Amblyglyphidodon melanopterus","family":"Pomacentridae","count":3382},{"scientificName":"Abudefduf sexfasciatus","family":"Pomacentridae","count":3248},{"scientificName":"Pomacentrus coelestis","family":"Pomacentridae","count":2580},{"scientificName":"Stegastes nigricans","family":"Pomacentridae","count":1984},{"scientificName":"Scarus schlegeli","family":"Scaridae","count":1952},{"scientificName":"Mulloidichthys vanicolensis","family":"Mullidae","count":1775},{"scientificName":"Dascyllus aruanus","family":"Pomacentridae","count":1674},{"scientificName":"Siganus argenteus","family":"Siganidae","count":1607},{"scientificName":"Pomacentrus brachialis","family":"Pomacentridae","count":1598},{"scientificName":"Pomacentrus microspilus","family":"Pomacentridae","count":1447},{"scientificName":"Siganus spinus","family":"Siganidae","count":1376},{"scientificName":"Chromis atripectoralis","family":"Pomacentridae","count":1372},{"scientificName":"Pomachromis richardsoni","family":"Pomacentridae","count":1371},{"scientificName":"Plectroglyphidodon fasciolatus","family":"Pomacentridae","count":1356},{"scientificName":"Centropyge bispinosa","family":"Pomacanthidae","count":1340},{"scientificName":"Scarus niger","family":"Scaridae","count":1289},{"scientificName":"Cirrhilabrus punctatus","family":"Labridae","count":1288},{"scientificName":"Scarus rivulatus","family":"Scaridae","count":1267},{"scientificName":"Acanthurus triostegus","family":"Acanthuridae","count":1255},{"scientificName":"Dascyllus reticulatus","family":"Pomacentridae","count":1231},{"scientificName":"Thalassoma lutescens","family":"Labridae","count":1199},{"scientificName":"Chromis ternatensis","family":"Pomacentridae","count":1136},{"scientificName":"Thalassoma hardwicke","family":"Labridae","count":1038},{"scientificName":"Naso lituratus","family":"Acanthuridae","count":1021},{"scientificName":"Ctenochaetus binotatus","family":"Acanthuridae","count":991},{"scientificName":"Parupeneus multifasciatus","family":"Mullidae","count":980},{"scientificName":"Chaetodon lunulatus","family":"Chaetodontidae","count":931},{"scientificName":"Chaetodon pelewensis","family":"Chaetodontidae","count":920},{"scientificName":"Zanclus cornutus","family":"Zanclidae","count":919},{"scientificName":"Lutjanus fulvus","family":"Lutjanidae","count":858},{"scientificName":"Acanthurus lineatus","family":"Acanthuridae","count":853},{"scientificName":"Pterocaesio trilineata","family":"Caesionidae","count":817},{"scientificName":"Chrysiptera talboti","family":"Pomacentridae","count":779},{"scientificName":"Mulloidichthys flavolineatus","family":"Mullidae","count":732},{"scientificName":"Gnathodentex aureolineatus","family":"Lethrinidae","count":723},{"scientificName":"Halichoeres melanurus","family":"Labridae","count":706},{"scientificName":"Pomacentrus adelus","family":"Pomacentridae","count":699},{"scientificName":"Scarus altipinnis","family":"Scaridae","count":691},{"scientificName":"Zebrasoma velifer","family":"Acanthuridae","count":690},{"scientificName":"Chlorurus microrhinos","family":"Scaridae","count":675},{"scientificName":"Dascyllus trimaculatus","family":"Pomacentridae","count":654},{"scientificName":"Neoniphon sammara","family":"Holocentridae","count":651},{"scientificName":"Gomphosus varius","family":"Labridae","count":648},{"scientificName":"Labroides dimidiatus","family":"Labridae","count":634},{"scientificName":"Scolopsis bilineata","family":"Nemipteridae","count":629},{"scientificName":"Oxycheilinus digramma","family":"Labridae","count":615},{"scientificName":"Pterocaesio tile","family":"Caesionidae","count":614},{"scientificName":"Chaetodon mertensii","family":"Chaetodontidae","count":611},{"scientificName":"Pycnochromis iomelas","family":"Pomacentridae","count":585},{"scientificName":"Cheilodipterus quinquelineatus","family":"Apogonidae","count":546},{"scientificName":"Meiacanthus tongaensis","family":"Blenniidae","count":536},{"scientificName":"Cheilinus chlorourus","family":"Labridae","count":533},{"scientificName":"Chaetodon citrinellus","family":"Chaetodontidae","count":532},{"scientificName":"Ctenochaetus cyanocheilus","family":"Acanthuridae","count":529},{"scientificName":"Anampses neoguinaicus","family":"Labridae","count":525},{"scientificName":"Halichoeres hortulanus","family":"Labridae","count":517},{"scientificName":"Labrichthys unilineatus","family":"Labridae","count":508},{"scientificName":"Scarus globiceps","family":"Scaridae","count":506},{"scientificName":"Pseudanthias squamipinnis","family":"Anthiadidae","count":499},{"scientificName":"Pycnochromis acares","family":"Pomacentridae","count":498},{"scientificName":"Thalassoma lunare","family":"Labridae","count":484},{"scientificName":"Thalassoma amblycephalum","family":"Labridae","count":479},{"scientificName":"Hemigymnus melapterus","family":"Labridae","count":469},{"scientificName":"Cheilinus trilobatus","family":"Labridae","count":455},{"scientificName":"Naso brevirostris","family":"Acanthuridae","count":450},{"scientificName":"Naso caesius","family":"Acanthuridae","count":436},{"scientificName":"Centropyge flavissima","family":"Pomacanthidae","count":430},{"scientificName":"Acanthurus blochii","family":"Acanthuridae","count":427},{"scientificName":"Parupeneus ciliatus","family":"Mullidae","count":416},{"scientificName":"Plectroglyphidodon johnstonianus","family":"Pomacentridae","count":416},{"scientificName":"Scarus frenatus","family":"Scaridae","count":415},{"scientificName":"Naso hexacanthus","family":"Acanthuridae","count":409},{"scientificName":"Pseudocheilinus hexataenia","family":"Labridae","count":389},{"scientificName":"Scarus psittacus","family":"Scaridae","count":384},{"scientificName":"Naso unicornis","family":"Acanthuridae","count":383},{"scientificName":"Meiacanthus procne","family":"Blenniidae","count":382},{"scientificName":"Chaetodon auriga","family":"Chaetodontidae","count":373},{"scientificName":"Monotaxis heterodon","family":"Lethrinidae","count":369},{"scientificName":"Parupeneus crassilabris","family":"Mullidae","count":368},{"scientificName":"Halichoeres prosopeion","family":"Labridae","count":364},{"scientificName":"Kyphosus cinerascens","family":"Kyphosidae","count":363},{"scientificName":"Hemitaurichthys polylepis","family":"Chaetodontidae","count":351},{"scientificName":"Scarus chameleon","family":"Scaridae","count":351},{"scientificName":"Chromis alpha","family":"Pomacentridae","count":345},{"scientificName":"Stethojulis bandanensis","family":"Labridae","count":344},{"scientificName":"Monotaxis grandoculis","family":"Lethrinidae","count":339},{"scientificName":"Chromis xanthura","family":"Pomacentridae","count":334},{"scientificName":"Lutjanus gibbus","family":"Lutjanidae","count":332},{"scientificName":"Oxymonacanthus longirostris","family":"Monacanthidae","count":331},{"scientificName":"Sufflamen chrysopterum","family":"Balistidae","count":329},{"scientificName":"Sargocentron spiniferum","family":"Holocentridae","count":325},{"scientificName":"Chromis weberi","family":"Pomacentridae","count":324},{"scientificName":"Ostorhinchus cyanosoma","family":"Apogonidae","count":318},{"scientificName":"Halichoeres trimaculatus","family":"Labridae","count":314},{"scientificName":"Chaetodon melannotus","family":"Chaetodontidae","count":310},{"scientificName":"Chaetodon unimaculatus","family":"Chaetodontidae","count":309},{"scientificName":"Cirripectes stigmaticus","family":"Blenniidae","count":308},{"scientificName":"Scarus oviceps","family":"Scaridae","count":306},{"scientificName":"Scarus spinus","family":"Scaridae","count":305},{"scientificName":"Myripristis kuntee","family":"Holocentridae","count":299},{"scientificName":"Coris batuensis","family":"Labridae","count":297},{"scientificName":"Hemigymnus fasciatus","family":"Labridae","count":294},{"scientificName":"Parupeneus cyclostomus","family":"Mullidae","count":288},{"scientificName":"Chlorurus bleekeri","family":"Scaridae","count":284},{"scientificName":"Scarus ghobban","family":"Scaridae","count":283},{"scientificName":"Parupeneus barberinoides","family":"Mullidae","count":279},{"scientificName":"Chaetodon vagabundus","family":"Chaetodontidae","count":267},{"scientificName":"Ptereleotris evides","family":"Microdesmidae","count":267},{"scientificName":"Lutjanus bohar","family":"Lutjanidae","count":263},{"scientificName":"Chaetodon ulietensis","family":"Chaetodontidae","count":255},{"scientificName":"Canthigaster valentini","family":"Tetraodontidae","count":251},{"scientificName":"Parupeneus barberinus","family":"Mullidae","count":250},{"scientificName":"Acanthurus thompsoni","family":"Acanthuridae","count":247},{"scientificName":"Abudefduf vaigiensis","family":"Pomacentridae","count":245},{"scientificName":"Heniochus chrysostomus","family":"Chaetodontidae","count":231},{"scientificName":"Acanthurus guttatus","family":"Acanthuridae","count":230},{"scientificName":"Macropharyngodon meleagris","family":"Labridae","count":223},{"scientificName":"Acanthurus nigricans","family":"Acanthuridae","count":222},{"scientificName":"Chaetodon ephippium","family":"Chaetodontidae","count":216},{"scientificName":"Halichoeres marginatus","family":"Labridae","count":214},{"scientificName":"Apogon pacificus","family":"Apogonidae","count":212},{"scientificName":"Amphiprion melanopus","family":"Pomacentridae","count":210},{"scientificName":"Ptereleotris microlepis","family":"Microdesmidae","count":206},{"scientificName":"Lutjanus monostigma","family":"Lutjanidae","count":204},{"scientificName":"Lutjanus kasmira","family":"Lutjanidae","count":203},{"scientificName":"Lutjanus quinquelineatus","family":"Lutjanidae","count":203},{"scientificName":"Centropyge bicolor","family":"Pomacanthidae","count":201},{"scientificName":"Acanthurus albipectoralis","family":"Acanthuridae","count":194},{"scientificName":"Paracirrhites arcatus","family":"Cirrhitidae","count":191},{"scientificName":"Balistapus undulatus","family":"Balistidae","count":188},{"scientificName":"Chaetodon plebeius","family":"Chaetodontidae","count":185},{"scientificName":"Pycnochromis atripes","family":"Pomacentridae","count":183},{"scientificName":"Coris aygula","family":"Labridae","count":181},{"scientificName":"Sargocentron caudimaculatum","family":"Holocentridae","count":181},{"scientificName":"Siganus doliatus","family":"Siganidae","count":179},{"scientificName":"Koumansetta rainfordi","family":"Gobiidae","count":178},{"scientificName":"Aulostomus chinensis","family":"Aulostomidae","count":173},{"scientificName":"Acanthurus olivaceus","family":"Acanthuridae","count":172},{"scientificName":"Cephalopholis urodeta","family":"Epinephelidae","count":172},{"scientificName":"Priacanthus hamrur","family":"Priacanthidae","count":171},{"scientificName":"Chaetodon trifascialis","family":"Chaetodontidae","count":164},{"scientificName":"Chromis analis","family":"Pomacentridae","count":162},{"scientificName":"Epibulus insidiator","family":"Labridae","count":162},{"scientificName":"Forcipiger flavissimus","family":"Chaetodontidae","count":157},{"scientificName":"Neopomacentrus metallicus","family":"Pomacentridae","count":157},{"scientificName":"Gymnocranius euanus","family":"Lethrinidae","count":156},{"scientificName":"Labroides bicolor","family":"Labridae","count":155},{"scientificName":"Stethojulis strigiventer","family":"Labridae","count":155},{"scientificName":"Lutjanus fulviflamma","family":"Lutjanidae","count":154},{"scientificName":"Concholabrus fasciatus","family":"Labridae","count":147},{"scientificName":"Cetoscarus bicolor","family":"Scaridae","count":143},{"scientificName":"Chaetodon reticulatus","family":"Chaetodontidae","count":140},{"scientificName":"Chaetodon flavirostris","family":"Chaetodontidae","count":136},{"scientificName":"Amphiprion chrysopterus","family":"Pomacentridae","count":134},{"scientificName":"Amblygobius phalaena","family":"Gobiidae","count":130},{"scientificName":"Halichoeres biocellatus","family":"Labridae","count":127},{"scientificName":"Labropsis australis","family":"Labridae","count":126},{"scientificName":"Anampses twistii","family":"Labridae","count":124},{"scientificName":"Plotosus lineatus","family":"Plotosidae","count":123},{"scientificName":"Chaetodon lunula","family":"Chaetodontidae","count":122},{"scientificName":"Scolopsis lineata","family":"Nemipteridae","count":121},{"scientificName":"Coris gaimard","family":"Labridae","count":115},{"scientificName":"Pomacentrus pavo","family":"Pomacentridae","count":115},{"scientificName":"Acanthurus pyroferus","family":"Acanthuridae","count":111},{"scientificName":"Scarus dimidiatus","family":"Scaridae","count":110},{"scientificName":"Scarus forsteni","family":"Scaridae","count":108},{"scientificName":"Bodianus axillaris","family":"Labridae","count":103},{"scientificName":"Variola louti","family":"Epinephelidae","count":102},{"scientificName":"Cantherhines pardalis","family":"Monacanthidae","count":101},{"scientificName":"Epinephelus merra","family":"Epinephelidae","count":101},{"scientificName":"Calotomus carolinus","family":"Scaridae","count":100},{"scientificName":"Arothron nigropunctatus","family":"Tetraodontidae","count":98},{"scientificName":"Chaetodon rafflesii","family":"Chaetodontidae","count":98},{"scientificName":"Heniochus monoceros","family":"Chaetodontidae","count":98},{"scientificName":"Cirrhitichthys falco","family":"Cirrhitidae","count":94},{"scientificName":"Pomacentrus wardi","family":"Pomacentridae","count":94},{"scientificName":"Chromis opercularis","family":"Pomacentridae","count":89},{"scientificName":"Heniochus varius","family":"Chaetodontidae","count":89},{"scientificName":"Forcipiger longirostris","family":"Chaetodontidae","count":88},{"scientificName":"Lethrinus harak","family":"Lethrinidae","count":87},{"scientificName":"Hipposcarus longiceps","family":"Scaridae","count":86},{"scientificName":"Plectroglyphidodon dickii","family":"Pomacentridae","count":85},{"scientificName":"Melichthys vidua","family":"Balistidae","count":79},{"scientificName":"Siganus stellatus","family":"Siganidae","count":79},{"scientificName":"Caranx melampygus","family":"Carangidae","count":75},{"scientificName":"Thalassoma jansenii","family":"Labridae","count":75},{"scientificName":"Sufflamen bursa","family":"Balistidae","count":74},{"scientificName":"Pempheris oualensis","family":"Pempheridae","count":73},{"scientificName":"Pervagor janthinosoma","family":"Monacanthidae","count":73},{"scientificName":"Sargocentron ittodai","family":"Holocentridae","count":73},{"scientificName":"Macolor macularis","family":"Lutjanidae","count":69},{"scientificName":"Lethrinus obsoletus","family":"Lethrinidae","count":68},{"scientificName":"Ptereleotris heteroptera","family":"Microdesmidae","count":67},{"scientificName":"Cantherhines dumerilii","family":"Monacanthidae","count":65},{"scientificName":"Nemateleotris magnifica","family":"Microdesmidae","count":61},{"scientificName":"Pygoplites diacanthus","family":"Pomacanthidae","count":61},{"scientificName":"Chaetodon kleinii","family":"Chaetodontidae","count":60},{"scientificName":"Naso lopezi","family":"Acanthuridae","count":60},{"scientificName":"Lethrinus nebulosus","family":"Lethrinidae","count":59},{"scientificName":"Neoglyphidodon carlsoni","family":"Pomacentridae","count":59},{"scientificName":"Ostracion meleagris","family":"Ostraciidae","count":58},{"scientificName":"Thalassoma quinquevittatum","family":"Labridae","count":57},{"scientificName":"Amanses scopas","family":"Monacanthidae","count":56},{"scientificName":"Acanthurus xanthopterus","family":"Acanthuridae","count":55},{"scientificName":"Chaetodon lineolatus","family":"Chaetodontidae","count":55},{"scientificName":"Cheilio inermis","family":"Labridae","count":50},{"scientificName":"Halichoeres ornatissimus","family":"Labridae","count":48},{"scientificName":"Scarus longipinnis","family":"Scaridae","count":47},{"scientificName":"Valenciennea strigata","family":"Gobiidae","count":47},{"scientificName":"Aphareus furca","family":"Lutjanidae","count":46},{"scientificName":"Paracirrhites forsteri","family":"Cirrhitidae","count":46},{"scientificName":"Pycnochromis amboinensis","family":"Pomacentridae","count":46},{"scientificName":"Amblyeleotris steinitzi","family":"Gobiidae","count":45},{"scientificName":"Plagiotremus flavus","family":"Blenniidae","count":45},{"scientificName":"Odonus niger","family":"Balistidae","count":44},{"scientificName":"Corythoichthys intestinalis","family":"Syngnathidae","count":43},{"scientificName":"Bodianus loxozonus","family":"Labridae","count":42},{"scientificName":"Pomacentrus chrysurus","family":"Pomacentridae","count":42},{"scientificName":"Caesio teres","family":"Caesionidae","count":41},{"scientificName":"Plagiotremus tapeinosoma","family":"Blenniidae","count":41},{"scientificName":"Siganus niger","family":"Siganidae","count":41},{"scientificName":"Scarus tricolor","family":"Scaridae","count":39},{"scientificName":"Parapercis hexophtalma","family":"Pinguipedidae","count":38},{"scientificName":"Amblyglyphidodon aureus","family":"Pomacentridae","count":37},{"scientificName":"Ostorhinchus aureus","family":"Apogonidae","count":37},{"scientificName":"Plectropomus leopardus","family":"Epinephelidae","count":37},{"scientificName":"Cephalopholis argus","family":"Epinephelidae","count":36},{"scientificName":"Hologymnosus doliatus","family":"Labridae","count":36},{"scientificName":"Scarus rubroviolaceus","family":"Scaridae","count":36},{"scientificName":"Chaetodon bennetti","family":"Chaetodontidae","count":35},{"scientificName":"Coris dorsomacula","family":"Labridae","count":35},{"scientificName":"Oxycheilinus celebicus","family":"Labridae","count":35},{"scientificName":"Chaetodon baronessa","family":"Chaetodontidae","count":34},{"scientificName":"Gobiodon citrinus","family":"Gobiidae","count":34},{"scientificName":"Oxycheilinus orientalis","family":"Labridae","count":34},{"scientificName":"Lutjanus biguttatus","family":"Lutjanidae","count":33},{"scientificName":"Sphyraena helleri","family":"Sphyraenidae","count":33},{"scientificName":"Chromis flavomaculata","family":"Pomacentridae","count":31},{"scientificName":"Anampses meleagrides","family":"Labridae","count":30},{"scientificName":"Acanthurus nigricauda","family":"Acanthuridae","count":29},{"scientificName":"Cheilinus oxycephalus","family":"Labridae","count":29},{"scientificName":"Parapercis clathrata","family":"Pinguipedidae","count":29},{"scientificName":"Anyperodon leucogrammicus","family":"Epinephelidae","count":28},{"scientificName":"Chrysiptera brownriggii","family":"Pomacentridae","count":28},{"scientificName":"Synodus variegatus","family":"Synodontidae","count":28},{"scientificName":"Novaculichthys taeniourus","family":"Labridae","count":27},{"scientificName":"Cheilodipterus macrodon","family":"Apogonidae","count":25},{"scientificName":"Epinephelus howlandi","family":"Epinephelidae","count":25},{"scientificName":"Istigobius rigilius","family":"Gobiidae","count":25},{"scientificName":"Azurina lepidolepis","family":"Pomacentridae","count":24},{"scientificName":"Caesio lunaris","family":"Caesionidae","count":24},{"scientificName":"Ecsenius bicolor","family":"Blenniidae","count":22},{"scientificName":"Pycnochromis retrofasciatus","family":"Pomacentridae","count":21},{"scientificName":"Rastrelliger kanagurta","family":"Scombridae","count":21},{"scientificName":"Rhinecanthus aculeatus","family":"Balistidae","count":21},{"scientificName":"Chaetodon ornatissimus","family":"Chaetodontidae","count":20},{"scientificName":"Halichoeres nebulosus","family":"Labridae","count":20},{"scientificName":"Heniochus singularius","family":"Chaetodontidae","count":20},{"scientificName":"Pristiapogon exostigma","family":"Apogonidae","count":20},{"scientificName":"Saurida gracilis","family":"Synodontidae","count":20},{"scientificName":"Lutjanus ehrenbergii","family":"Lutjanidae","count":19},{"scientificName":"Meiacanthus bundoon","family":"Blenniidae","count":19},{"scientificName":"Parapercis cylindrica","family":"Pinguipedidae","count":19},{"scientificName":"Plectorhinchus pica","family":"Haemulidae","count":19},{"scientificName":"Ostracion cubicum","family":"Ostraciidae","count":18},{"scientificName":"Scomberoides lysan","family":"Carangidae","count":18},{"scientificName":"Anampses geographicus","family":"Labridae","count":17},{"scientificName":"Naso brachycentron","family":"Acanthuridae","count":16},{"scientificName":"Canthigaster bennetti","family":"Tetraodontidae","count":15},{"scientificName":"Canthigaster solandri","family":"Tetraodontidae","count":15},{"scientificName":"Paracanthurus hepatus","family":"Acanthuridae","count":15},{"scientificName":"Siganus punctatus","family":"Siganidae","count":15},{"scientificName":"Valenciennea puellaris","family":"Gobiidae","count":15},{"scientificName":"Aprion virescens","family":"Lutjanidae","count":13},{"scientificName":"Chaetodon semeion","family":"Chaetodontidae","count":13},{"scientificName":"Pervagor alternans","family":"Monacanthidae","count":13},{"scientificName":"Amphiprion perideraion","family":"Pomacentridae","count":12},{"scientificName":"Epinephelus maculatus","family":"Epinephelidae","count":12},{"scientificName":"Ecsenius ops","family":"Blenniidae","count":11},{"scientificName":"Naso tonganus","family":"Acanthuridae","count":11},{"scientificName":"Oxycheilinus unifasciatus","family":"Labridae","count":11},{"scientificName":"Paraluteres prionurus","family":"Monacanthidae","count":11},{"scientificName":"Plectorhinchus chaetodonoides","family":"Haemulidae","count":11},{"scientificName":"Pomacanthus imperator","family":"Pomacanthidae","count":11},{"scientificName":"Stegastes albifasciatus","family":"Pomacentridae","count":11},{"scientificName":"Triaenodon obesus","family":"Carcharhinidae","count":11},{"scientificName":"Valenciennea sexguttata","family":"Gobiidae","count":11},{"scientificName":"Fistularia commersonii","family":"Fistulariidae","count":10},{"scientificName":"Labroides rubrolabiatus","family":"Labridae","count":10},{"scientificName":"Pseudocheilinus octotaenia","family":"Labridae","count":10},{"scientificName":"Cheilinus undulatus","family":"Labridae","count":9},{"scientificName":"Macolor niger","family":"Lutjanidae","count":9},{"scientificName":"Pomacentrus auriventris","family":"Pomacentridae","count":9},{"scientificName":"Pteragogus cryptus","family":"Labridae","count":9},{"scientificName":"Rhinecanthus rectangulus","family":"Balistidae","count":9},{"scientificName":"Sargocentron tiere","family":"Holocentridae","count":9},{"scientificName":"Acanthurus grammoptilus","family":"Acanthuridae","count":8},{"scientificName":"Amphiprion clarkii","family":"Pomacentridae","count":8},{"scientificName":"Gymnocranius microdon","family":"Lethrinidae","count":8},{"scientificName":"Plagiotremus rhinorhynchos","family":"Blenniidae","count":8},{"scientificName":"Pterois volitans","family":"Scorpaenidae","count":8},{"scientificName":"Salarias fasciatus","family":"Blenniidae","count":8},{"scientificName":"Synchiropus splendidus","family":"Callionymidae","count":8},{"scientificName":"Synodus binotatus","family":"Synodontidae","count":8},{"scientificName":"Abudefduf sordidus","family":"Pomacentridae","count":7},{"scientificName":"Balistoides conspicillum","family":"Balistidae","count":7},{"scientificName":"Chrysiptera biocellata","family":"Pomacentridae","count":7},{"scientificName":"Ferdauia ferdau","family":"Carangidae","count":7},{"scientificName":"Heniochus acuminatus","family":"Chaetodontidae","count":7},{"scientificName":"Lethrinus olivaceus","family":"Lethrinidae","count":7},{"scientificName":"Pervagor aspricaudus","family":"Monacanthidae","count":7},{"scientificName":"Plectropomus laevis","family":"Epinephelidae","count":7},{"scientificName":"Pseudocoris yamashiroi","family":"Labridae","count":7},{"scientificName":"Sargocentron melanospilos","family":"Holocentridae","count":7},{"scientificName":"Bodianus mesothorax","family":"Labridae","count":6},{"scientificName":"Epinephelus spilotoceps","family":"Epinephelidae","count":6},{"scientificName":"Macropharyngodon negrosensis","family":"Labridae","count":6},{"scientificName":"Myripristis adusta","family":"Holocentridae","count":6},{"scientificName":"Pseudobalistes flavimarginatus","family":"Balistidae","count":6},{"scientificName":"Scolopsis trilineata","family":"Nemipteridae","count":6},{"scientificName":"Anampses caeruleopunctatus","family":"Labridae","count":5},{"scientificName":"Atrosalarias fuscus","family":"Blenniidae","count":5},{"scientificName":"Cirripectes chelomatus","family":"Blenniidae","count":5},{"scientificName":"Ecsenius bandanus","family":"Blenniidae","count":5},{"scientificName":"Epinephelus fasciatus","family":"Epinephelidae","count":5},{"scientificName":"Epinephelus ongus","family":"Epinephelidae","count":5},{"scientificName":"Kyphosus vaigiensis","family":"Kyphosidae","count":5},{"scientificName":"Malacanthus latovittatus","family":"Malacanthidae","count":5},{"scientificName":"Myripristis berndti","family":"Holocentridae","count":5},{"scientificName":"Ostorhinchus cookii","family":"Apogonidae","count":5},{"scientificName":"Parupeneus indicus","family":"Mullidae","count":5},{"scientificName":"Acanthurus dussumieri","family":"Acanthuridae","count":4},{"scientificName":"Neopomacentrus azysron","family":"Pomacentridae","count":4},{"scientificName":"Plectroglyphidodon leucozonus","family":"Pomacentridae","count":4},{"scientificName":"Sphyraena barracuda","family":"Sphyraenidae","count":4},{"scientificName":"Aluterus scriptus","family":"Monacanthidae","count":3},{"scientificName":"Amphiprion pacificus","family":"Pomacentridae","count":3},{"scientificName":"Caranx ignobilis","family":"Carangidae","count":3},{"scientificName":"Gymnosarda unicolor","family":"Scombridae","count":3},{"scientificName":"Gymnothorax buroensis","family":"Muraenidae","count":3},{"scientificName":"Gymnothorax meleagris","family":"Muraenidae","count":3},{"scientificName":"Melichthys niger","family":"Balistidae","count":3},{"scientificName":"Neoniphon argenteus","family":"Holocentridae","count":3},{"scientificName":"Neoniphon opercularis","family":"Holocentridae","count":3},{"scientificName":"Pomacentrus littoralis","family":"Pomacentridae","count":3},{"scientificName":"Pomacentrus moluccensis","family":"Pomacentridae","count":3},{"scientificName":"Pomacentrus philippinus","family":"Pomacentridae","count":3},{"scientificName":"Thalassoma purpureum","family":"Labridae","count":3},{"scientificName":"Acanthurus nigroris","family":"Acanthuridae","count":2},{"scientificName":"Aspidontus taeniatus","family":"Blenniidae","count":2},{"scientificName":"Balistoides viridescens","family":"Balistidae","count":2},{"scientificName":"Canthigaster amboinensis","family":"Tetraodontidae","count":2},{"scientificName":"Centropyge heraldi","family":"Pomacanthidae","count":2},{"scientificName":"Chlorurus frontalis","family":"Scaridae","count":2},{"scientificName":"Choerodon jordani","family":"Labridae","count":2},{"scientificName":"Chromis trialpha","family":"Pomacentridae","count":2},{"scientificName":"Diodon hystrix","family":"Diodontidae","count":2},{"scientificName":"Exyrias belissimus","family":"Gobiidae","count":2},{"scientificName":"Gymnothorax thyrsoideus","family":"Muraenidae","count":2},{"scientificName":"Halichoeres melanochir","family":"Labridae","count":2},{"scientificName":"Paracirrhites hemistictus","family":"Cirrhitidae","count":2},{"scientificName":"Parupeneus pleurostigma","family":"Mullidae","count":2},{"scientificName":"Pseudocheilinus evanidus","family":"Labridae","count":2},{"scientificName":"Aetobatus ocellatus","family":"Aetobatidae","count":1},{"scientificName":"Arothron caeruleopunctatus","family":"Tetraodontidae","count":1},{"scientificName":"Arothron hispidus","family":"Tetraodontidae","count":1},{"scientificName":"Arothron meleagris","family":"Tetraodontidae","count":1},{"scientificName":"Arothron stellatus","family":"Tetraodontidae","count":1},{"scientificName":"Bodianus dictynna","family":"Labridae","count":1},{"scientificName":"Canthigaster axiologus","family":"Tetraodontidae","count":1},{"scientificName":"Diodon holocanthus","family":"Diodontidae","count":1},{"scientificName":"Epinephelus hexagonatus","family":"Epinephelidae","count":1},{"scientificName":"Epinephelus malabaricus","family":"Epinephelidae","count":1},{"scientificName":"Exallias brevis","family":"Blenniidae","count":1},{"scientificName":"Hologymnosus annulatus","family":"Labridae","count":1},{"scientificName":"Leptoscarus vaigiensis","family":"Scaridae","count":1},{"scientificName":"Lutjanus carponotatus","family":"Lutjanidae","count":1},{"scientificName":"Mulloidichthys pfluegeri","family":"Mullidae","count":1},{"scientificName":"Myripristis vittata","family":"Holocentridae","count":1},{"scientificName":"Neocirrhites armatus","family":"Cirrhitidae","count":1},{"scientificName":"Pervagor melanocephalus","family":"Monacanthidae","count":1},{"scientificName":"Platax boersii","family":"Ephippidae","count":1},{"scientificName":"Platax teira","family":"Ephippidae","count":1},{"scientificName":"Plectorhinchus lineatus","family":"Haemulidae","count":1},{"scientificName":"Pseudobalistes fuscus","family":"Balistidae","count":1},{"scientificName":"Sargocentron violaceum","family":"Holocentridae","count":1},{"scientificName":"Scarus flavipectoralis","family":"Scaridae","count":1},{"scientificName":"Scorpaenopsis macrochir","family":"Scorpaenidae","count":1}];
+const FAM_COMMON = {"Acanthuridae":"Surgeonfishes","Aetobatidae":"Eagle rays","Anthiadidae":"Anthias","Apogonidae":"Cardinalfishes","Aulostomidae":"Trumpetfishes","Balistidae":"Triggerfishes","Blenniidae":"Blennies","Caesionidae":"Fusiliers","Callionymidae":"Dragonets","Carangidae":"Jacks & trevallies","Carcharhinidae":"Requiem sharks","Chaetodontidae":"Butterflyfishes","Cirrhitidae":"Hawkfishes","Diodontidae":"Porcupinefishes","Ephippidae":"Batfishes","Epinephelidae":"Groupers","Fistulariidae":"Cornetfishes","Gobiidae":"Gobies","Haemulidae":"Sweetlips","Holocentridae":"Squirrelfishes & soldierfishes","Kyphosidae":"Sea chubs","Labridae":"Wrasses","Lethrinidae":"Emperors","Lutjanidae":"Snappers","Malacanthidae":"Tilefishes","Microdesmidae":"Dartfishes","Monacanthidae":"Filefishes","Mullidae":"Goatfishes","Muraenidae":"Moray eels","Nemipteridae":"Monocle breams","Ostraciidae":"Boxfishes","Pempheridae":"Sweepers","Pinguipedidae":"Sandperches","Plotosidae":"Eeltail catfishes","Pomacanthidae":"Angelfishes","Pomacentridae":"Damselfishes","Priacanthidae":"Bigeyes","Scaridae":"Parrotfishes","Scombridae":"Mackerels & tunas","Scorpaenidae":"Scorpionfishes","Siganidae":"Rabbitfishes","Sphyraenidae":"Barracudas","Syngnathidae":"Pipefishes & seahorses","Synodontidae":"Lizardfishes","Tetraodontidae":"Pufferfishes","Zanclidae":"Moorish idol"};
+const $ = id => document.getElementById(id);
+
+/* ---------------- Tongan name storage ---------------- */
+const TKEY='tongaTonganNames_v1';
+const DEFAULT_NAMES={"species":{"Acanthurus triostegus":"Manini","Acanthurus lineatus":"Pone tuhi","Acanthurus guttatus":"Hapi","Acanthurus xanthopterus":"Palangi","Acanthurus thompsoni":"Palangi","Acanthurus pyroferus":"Palangi","Acanthurus olivaceus":"Palangi","Acanthurus nigroris":"Palangi","Acanthurus grammoptilus":"Palangi","Acanthurus dussumieri":"Palangi","Acanthurus albipectoralis":"Palangi","Acanthurus nigricauda":"Palangi","Naso lituratus":"Ume lei","Zebrasoma velifer":"Kilififisi","Zebrasoma scopas":"Pone","Chlorurus microrhinos":"Sikatoki","Scarus ghobban":"Aoaohina","Hipposcarus longiceps":"Aoaohina","Leptoscarus vaigiensis":"Ufu","Siganus spinus":"Oo","Siganus argenteus":"Maava","Siganus punctatus":"Pongongo","Cheilinus undulatus":"Tangafa","Lutjanus fulviflamma":"Fate","Lutjanus kasmira":"Havani","Lutjanus quinquelineatus":"Havani","Lutjanus fulvus":"Koangokula","Lutjanus gibbus":"Tangau","Lutjanus bohar":"Fangamea","Lutjanus biguttatus":"Fate","Lutjanus ehrenbergii":"Fate","Lutjanus carponotatus":"Fate","Lutjanus monostigma":"Fate","Aprion virescens":"Utu","Gymnocranius euanus":"Kulapo","Gymnocranius microdon":"Mu","Lethrinus harak":"Tanutanu","Lethrinus obsoletus":"Tanutanu","Lethrinus nebulosus":"Koango","Lethrinus olivaceus":"Mutukau","Sphyraena barracuda":"Ono","Sphyraena helleri":"Hapatu","Rastrelliger kanagurta":"Ngaa","Gymnosarda unicolor":"Valutonga"},"genus":{"Acanthurus":"Palangi","Ctenochaetus":"Pone","Naso":"Ume","Mulloidichthys":"Vete","Parupeneus":"Tukuleia","Thalassoma":"Meai","Cheilinus":"Lalafi","Oxycheilinus":"Lalafi","Hemigymnus":"Meai","Lutjanus":"Fate","Macolor":"Tukukumoana","Monotaxis":"Mu","Neoniphon":"Telekihi","Sargocentron":"Ta'a","Myripristis":"Matapula","Rastrelliger":"Ngaa","Gymnosarda":"Valutonga","Pterois":"Hohau","Scorpaenopsis":"Nofu","Diodon":"Sokisoki"},"family":{"Acanthuridae":"Palangi","Scaridae":"Hohomo","Pomacanthidae":"Angelo","Labridae":"Meai","Chaetodontidae":"Sifisifi","Nemipteridae":"Sigota","Kyphosidae":"Nue","Balistidae":"Humu","Tetraodontidae":"Teetee","Aulostomidae":"Totao","Epinephelidae":"Ngatala","Priacanthidae":"Mataheheva","Plotosidae":"Kopoa","Carangidae":"Lupo","Ostraciidae":"Momoa","Pinguipedidae":"Moheaho","Haemulidae":"Fotua","Carcharhinidae":"Anga","Fistulariidae":"Totao","Muraenidae":"Toke","Aetobatidae":"Fai"}};
+const DEFAULT_IMAGES={};
+let TONGAN=(window.__BAKED_NAMES__)?{species:window.__BAKED_NAMES__.species||{},genus:window.__BAKED_NAMES__.genus||{},family:window.__BAKED_NAMES__.family||{}}:JSON.parse(JSON.stringify(DEFAULT_NAMES));
+let IMAGES=window.__BAKED_IMAGES__||JSON.parse(JSON.stringify(DEFAULT_IMAGES));
+function saveTongan(){try{localStorage.setItem(TKEY,JSON.stringify(TONGAN))}catch(e){}}
+
+/* ---------------- helpers ---------------- */
+const PLACEHOLDER=(t)=>{const x=String(t||'').replace(/&/g,'&amp;').replace(/</g,'&lt;');const svg="<svg xmlns='http://www.w3.org/2000/svg' width='800' height='500'><rect width='100%' height='100%' fill='#d8e8f6'/><text x='50%' y='50%' font-family='Georgia,serif' font-style='italic' font-size='26' fill='#5f7d9a' text-anchor='middle' dominant-baseline='middle'>"+x+"</text></svg>";return 'data:image/svg+xml;utf8,'+encodeURIComponent(svg)};
+function esc(s){return String(s==null?'':s).replace(/[&<>]/g,c=>c==='&'?'&amp;':c==='<'?'&lt;':'&gt;')}
+function normalizeName(v){return String(v||'').toLowerCase().replace(/[\u2019'`._,;:()\[\]{}\-]/g,' ').replace(/\s+/g,' ').trim()}
+function genusOf(v){return String(v||'').split(' ')[0]||''}
+function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function withTimeout(p,ms){return Promise.race([p,new Promise((_,r)=>setTimeout(()=>r(new Error('t')),ms))])}
+function isImageUrl(u){return /\.(jpe?g|png|gif|webp)(\?|$)/i.test(u||'')}
+function famCommonOf(f){return FAM_COMMON[f]||''}
+function clean(v){v=(v==null?'':String(v)).trim();if(!v)return '';if(/^na$/i.test(v))return '';return v}
+function normSet(arr){const s=new Set();for(const x of arr){const n=normalizeName(x);if(n)s.add(n)}return s}
+const nf=new Intl.NumberFormat('en-US');
+
+/* ---------------- photo engine (shared) ---------------- */
+async function getJSON(u){try{const r=await withTimeout(fetch(u,{headers:{accept:'application/json'}}),9000);if(!r||!r.ok)return null;return await r.json()}catch(e){return null}}
+async function fetchWikiUrl(name){try{const d=await getJSON(`https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(name.replace(/\s+/g,'_'))}`);if(d&&d.thumbnail&&d.thumbnail.source)return d.thumbnail.source;const s=await getJSON(`https://en.wikipedia.org/w/rest.php/v1/search/page?q=${encodeURIComponent(name)}&limit=1`);const f=s&&s.pages&&s.pages[0];if(f&&f.key){const d2=await getJSON(`https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(f.key)}`);if(d2&&d2.thumbnail&&d2.thumbnail.source)return d2.thumbnail.source}return null}catch(e){return null}}
+async function fetchINatUrls(name){try{const d=await getJSON(`https://api.inaturalist.org/v1/taxa?q=${encodeURIComponent(name)}&rank=species&per_page=1&is_active=true`);const t=(d&&d.results||[])[0];if(!t)return [];let tp=t.taxon_photos||[];let dp=t.default_photo;if(t.id){const d2=await getJSON(`https://api.inaturalist.org/v1/taxa/${t.id}`);const t2=(d2&&d2.results||[])[0];if(t2){if(t2.taxon_photos&&t2.taxon_photos.length)tp=t2.taxon_photos;if(!dp)dp=t2.default_photo}}const out=[];for(const p of tp){const ph=p&&p.photo;const u=ph&&(ph.medium_url||ph.url);if(u){out.push(u.replace('/square.','/medium.'));if(out.length>=5)break}}if(!out.length&&dp){const u=dp.medium_url||dp.url;if(u)out.push(u.replace('/square.','/medium.'))}return out}catch(e){return []}}
+async function fetchFishbaseUrls(name){try{const p=String(name).trim().split(/\s+/);if(p.length<2)return [];const d=await getJSON(`https://fishbase.ropensci.org/species?Genus=${encodeURIComponent(p[0])}&Species=${encodeURIComponent(p[1])}&fields=Genus,Species,PicPreferredName`);const rec=(d&&d.data||[])[0];const pic=rec&&rec.PicPreferredName;if(pic&&/\.(jpe?g|png|gif)$/i.test(pic))return [`https://www.fishbase.se/images/species/${pic}`];return []}catch(e){return []}}
+const photoPools={},photoIdx={};
+async function buildPool(name){const [i,w,f]=await Promise.all([fetchINatUrls(name),fetchWikiUrl(name).then(u=>u?[u]:[]),fetchFishbaseUrls(name)]);const groups=[{s:'iNaturalist',a:i},{s:'Wikipedia',a:w},{s:'FishBase',a:f}];const out=[],seen=new Set();for(let r=0;r<8;r++)for(const gr of groups){const u=gr.a[r];if(u&&!seen.has(u)){seen.add(u);out.push({url:u,source:gr.s})}}return out}
+async function resolvePhoto(name){if(IMAGES[name])return {url:IMAGES[name],source:'Your photo'};let pool=photoPools[name];if(!pool){pool=await buildPool(name);if(pool&&pool.length)photoPools[name]=pool}if(!pool||!pool.length)return {url:PLACEHOLDER(name),source:'No image'};const i=(photoIdx[name]||0)%pool.length;photoIdx[name]=i+1;const p=pool[i];return {url:p.url,source:p.source+(pool.length>1?` (${i+1}/${pool.length})`:'')}}
+
+/* ---------------- quiz photo controller ---------------- */
+let qPool=null,qIdx=0,qName=null,qTimer=null;
+async function loadQuizPhoto(name){qName=name;clearTimeout(qTimer);qPool=null;qIdx=0;const img=$('fishImage');img.src=PLACEHOLDER('Loading');$('sourceBadge').textContent='Loading\u2026';if(IMAGES[name]){qPool=[{url:IMAGES[name],source:'Your photo'}];showQuizPhotoAt(0,0);return}let pool=photoPools[name];if(!pool){pool=await buildPool(name);if(pool&&pool.length)photoPools[name]=pool}const cf=currentFish();if(!cf||cf.scientificName!==name)return;qPool=(pool&&pool.length)?pool:null;if(!qPool){img.src=PLACEHOLDER(name);$('sourceBadge').textContent='No image';return}showQuizPhotoAt(0,0)}
+function showQuizPhotoAt(i,tries){if(!qPool||!qPool.length)return;clearTimeout(qTimer);const n=qPool.length;qIdx=((i%n)+n)%n;const p=qPool[qIdx];const img=$('fishImage');$('sourceBadge').textContent='Loading\u2026 ('+(qIdx+1)+'/'+n+')';const pre=new Image();let settled=false;const nextOnFail=()=>{if((tries||0)+1<n)showQuizPhotoAt(qIdx+1,(tries||0)+1);else{img.src=PLACEHOLDER(qName);$('sourceBadge').textContent='No image'}};qTimer=setTimeout(()=>{if(settled)return;settled=true;nextOnFail()},10000);pre.onload=()=>{if(settled)return;settled=true;clearTimeout(qTimer);img.src=p.url;$('sourceBadge').textContent=p.source+(n>1?' ('+(qIdx+1)+'/'+n+')':'')};pre.onerror=()=>{if(settled)return;settled=true;clearTimeout(qTimer);nextOnFail()};pre.src=p.url}
+
+/* ---------------- answer logic ---------------- */
+function commonList(fam){return (USE_COMMON&&famCommonOf(fam))?[famCommonOf(fam)]:[]}
+function resolveTongan(sp){
+  const sci=sp.scientificName, gen=genusOf(sci), fam=sp.family, com=famCommonOf(fam);
+  const sN=clean(TONGAN.species[sci]), gN=clean(TONGAN.genus[gen]), fN=clean(TONGAN.family[fam]);
+  const level=sN?'species':gN?'genus':fN?'family':'none';
+  const primary=sN||gN||fN||'';
+  const cForms=commonList(fam);
+  const accepted=normSet([sN,gN,fN,sci,gen,fam,...cForms]);
+  const accLabel=sci+' · '+gen+' · '+fam+((USE_COMMON&&com)?' · '+com:'');
+  return {level,tongan:primary,canonical:(primary||sci),accepted,accLabel,sci,gen,fam,com:((USE_COMMON&&com)?com:''),tS:sN,tG:gN,tF:fN};
+}
+function answersFor(sp){
+  const sci=sp.scientificName, gen=genusOf(sci), fam=sp.family, com=famCommonOf(fam);
+  if(MODE==='family') return {level:'family',canonical:fam,accepted:normSet([fam,...commonList(fam)]),accLabel:(USE_COMMON&&com)?com:'',tongan:null};
+  if(MODE==='genus')  return {level:'genus',canonical:gen,accepted:normSet([gen]),accLabel:'',tongan:null};
+  if(MODE==='tongan') return resolveTongan(sp);
+  return {level:'species',canonical:sci,accepted:normSet([sci]),accLabel:'',tongan:null};
+}
+
+/* ---------------- quiz engine ---------------- */
+let MODE='species';
+let USE_COMMON=true;
+let quizActive=false;
+const ALL_FAMS=[...new Set(SPECIES.map(s=>s.family))].sort();
+const QCFG={mode:'species',pct:0,common:true,families:new Set(ALL_FAMS),genera:new Set(SPECIES.map(s=>genusOf(s.scientificName)))};
+const state={selectedFamily:'All',queue:[],total:0,attempts:0,correct:0,streak:0,bestStreak:0,revealed:false,resolved:false,confirmed:false,done:false};
+const history=[];
+function genForFam(fam){return [...new Set(SPECIES.filter(s=>s.family===fam).map(s=>genusOf(s.scientificName)))].sort()}
+function buildIncluded(){let list=SPECIES.filter(s=>QCFG.families.has(s.family)&&QCFG.genera.has(genusOf(s.scientificName)));list=[...list].sort((a,b)=>b.count-a.count||a.scientificName.localeCompare(b.scientificName));const keep=Math.max(1,Math.ceil(list.length*(100-QCFG.pct)/100));return list.slice(0,keep)}
+function currentFish(){return state.queue[0]}
+function setFeedback(t,m){$('feedbackBox').className='feedback '+(t||'');$('feedbackBox').textContent=m||''}
+function hideAnswer(){$('answerBox').classList.remove('show')}
+function hideHint(){$('hintBox').classList.remove('show');$('hintBox').textContent=''}
+function showHint(){const f=currentFish();if(!f)return;let h='';if(MODE==='species'||MODE==='genus')h='Genus starts with “'+genusOf(f.scientificName)[0]+'”';else h='Family: '+f.family+(famCommonOf(f.family)?' ('+famCommonOf(f.family)+')':'');$('hintBox').textContent='Hint: '+h;$('hintBox').classList.add('show')}
+function showAnswer(){
+  const f=currentFish();if(!f)return;state.revealed=true;
+  const a=answersFor(f);
+  $('answerName').textContent=a.canonical;
+  let lvl;
+  if(MODE==='tongan') lvl=(a.tongan?('Tongan name · '+a.level+' level'):'no Tongan name recorded');
+  else lvl=a.level+' level';
+  $('answerLevel').textContent=lvl;
+  $('answerSpecies').textContent='Species shown: '+f.scientificName;
+  const brk=$('answerBreak');
+  if(MODE==='tongan'){
+    const rows=[['Species',a.sci,a.tS],['Genus',a.gen,a.tG],['Family',a.fam+(a.com?(' ('+a.com+')'):''),a.tF]];
+    brk.innerHTML=rows.map(r=>'<div class="brow"><span class="blab">'+r[0]+'</span><span class="bname">'+esc(r[1])+'</span>'+(r[2]?('<span class="bton">Tongan: <b>'+esc(r[2])+'</b></span>'):'<span class="bton none">no Tongan name</span>')+'</div>').join('');
+    brk.style.display='';
+    $('answerAccept').textContent='Any level is accepted — the Tongan name, species, genus or family.';
+  } else {
+    brk.style.display='none';brk.innerHTML='';
+    const extras=[];if(a.accLabel)extras.push(a.accLabel);
+    $('answerAccept').textContent=extras.length?('Also accepted: '+extras.join(' · ')):'';
+  }
+  $('answerBox').classList.add('show');
+}
+function updateStats(){const rem=Math.max(state.queue.length-(state.resolved?1:0),0);$('speciesPos').textContent=rem;$('correctCount').textContent=state.correct;$('attemptCount').textContent=state.attempts;$('accuracy').textContent=(state.attempts?Math.round(state.correct/state.attempts*100):0)+'%';$('bestStreak').textContent=state.bestStreak;$('progressBar').style.width=(state.total?state.correct/state.total*100:0)+'%'}
+function updateAdvanceLabel(){try{$('nextBtn').innerHTML=(state.resolved||state.revealed)?'Next \u25b8':'Skip \u25b8'}catch(e){}try{$('backBtn').disabled=history.length===0}catch(e){}}
+function render(){if(state.done)return;const f=currentFish();if(!f)return;updateStats();updateAdvanceLabel();$('familyBadge').textContent=(MODE==='species'?f.family:'');$('familyBadge').style.display=(MODE==='species'?'':'none');loadQuizPhoto(f.scientificName)}
+function snapshot(){return {queue:state.queue.slice(),total:state.total,attempts:state.attempts,correct:state.correct,streak:state.streak,bestStreak:state.bestStreak,resolved:state.resolved,revealed:state.revealed,confirmed:state.confirmed,done:state.done}}
+function restoreSnap(s){Object.assign(state,{queue:s.queue.slice(),total:s.total,attempts:s.attempts,correct:s.correct,streak:s.streak,bestStreak:s.bestStreak,resolved:s.resolved,revealed:s.revealed,confirmed:s.confirmed,done:s.done})}
+function buildDeck(list){state.queue=shuffle(list.slice());state.total=state.queue.length;state.attempts=0;state.correct=0;state.streak=0;state.bestStreak=0;state.revealed=false;state.resolved=false;state.confirmed=false;state.done=false;history.length=0;$('guessInput').value='';$('guessInput').disabled=false;setFeedback('','');hideHint();hideAnswer();render();updateAdvanceLabel();try{$('guessInput').focus()}catch(e){}}
+function checkAndReveal(){if(state.done||state.resolved)return;const f=currentFish();if(!f)return;state.attempts++;const a=answersFor(f);if(a.accepted.has(normalizeName($('guessInput').value))){state.correct++;state.streak++;state.bestStreak=Math.max(state.bestStreak,state.streak);state.resolved=true;setFeedback('ok','\u2713 Correct! Press \u2192 (or Enter) for the next.');showAnswer();hideHint()}else{state.streak=0;state.revealed=true;setFeedback('warn','Not quite — here\u2019s the answer. Type it to confirm, or press \u2192 to move on.');showAnswer()}updateStats();updateAdvanceLabel()}
+function reveal(){if(state.done||state.resolved)return;state.revealed=true;state.streak=0;setFeedback('warn','Answer revealed — type it to confirm, or press \u2192 to move on.');showAnswer();hideHint();updateStats();updateAdvanceLabel()}
+function advance(){if(state.done)return;history.push(snapshot());if(history.length>400)history.shift();if(state.resolved){state.queue.shift()}else if(state.queue.length){state.queue.push(state.queue.shift())}state.resolved=false;state.revealed=false;state.confirmed=false;$('guessInput').value='';$('guessInput').disabled=false;setFeedback('','');hideHint();hideAnswer();if(!state.queue.length){finishDeck();updateAdvanceLabel();return}render();updateAdvanceLabel();try{$('guessInput').focus()}catch(e){}}
+function goBack(){if(!history.length)return;restoreSnap(history.pop());$('guessInput').value='';$('guessInput').disabled=false;setFeedback('warn','\u25c2 Back to the previous card.');hideHint();render();if(state.resolved||state.revealed)showAnswer();else hideAnswer();updateAdvanceLabel();try{$('guessInput').focus()}catch(e){}}
+function finishDeck(){state.done=true;$('familyBadge').textContent='Done';$('sourceBadge').textContent='Complete';$('fishImage').src=PLACEHOLDER('Deck cleared');$('guessInput').disabled=true;$('progressBar').style.width='100%';$('speciesPos').textContent='0';const acc=state.attempts?Math.round(state.correct/state.attempts*100):0;setFeedback('ok','\ud83c\udf89 Deck cleared! '+state.correct+'/'+state.total+' mastered, accuracy '+acc+'%. Press “New deck”.');hideAnswer();hideHint()}
+
+/* prompts per mode */
+const PROMPTS={
+  species:{title:'Type the scientific name',sub:'Genus + species, e.g. Acanthurus lineatus',ph:'e.g. Acanthurus lineatus'},
+  family:{title:'Type the family',sub:'Family name — English common names accepted (e.g. “Surgeonfishes”)',ph:'e.g. Acanthuridae or Surgeonfishes'},
+  genus:{title:'Type the genus',sub:'Just the genus (first word of the scientific name)',ph:'e.g. Acanthurus'},
+  tongan:{title:'Type the Tongan name',sub:'Type the Tongan name, or the species / genus / family (scientific or English common) — all accepted.',ph:'e.g. Tongan name, or scientific/common name'}
+};
+let setupBuilt=false;
+function updateSetupSummary(inc){$('setupSummary').innerHTML='Mode: <b>'+QCFG.mode+'</b> \u00b7 '+inc.length+' species \u00b7 least-common '+QCFG.pct+'% excluded \u00b7 common names '+(QCFG.common?'on':'off')}
+function refreshSetupNote(){const inc=buildIncluded();const minc=inc.length?inc[inc.length-1].count:0;const el=$('commNote');if(el)el.textContent='Excluding least-common '+QCFG.pct+'% \u00b7 '+inc.length+' species included \u00b7 min count \u2265 '+nf.format(minc);const sn=$('startNote');if(sn)sn.textContent=inc.length?(inc.length+' species ready'):'No species match \u2014 widen filters';const tn=$('taxaNote');if(tn)tn.textContent='('+[...QCFG.families].length+'/'+ALL_FAMS.length+' families)'}
+function setModeHint(){const el=$('modeHint');if(el)el.textContent=PROMPTS[QCFG.mode].sub}
+function buildSetup(){if(setupBuilt){refreshSetupNote();return}setupBuilt=true;
+  $('modeSel').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{QCFG.mode=b.dataset.mode;$('modeSel').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));setModeHint()}));
+  setModeHint();
+  $('commSlider').addEventListener('input',()=>{QCFG.pct=+$('commSlider').value;refreshSetupNote()});
+  $('commonToggle').addEventListener('change',()=>{QCFG.common=$('commonToggle').checked;USE_COMMON=QCFG.common});
+  USE_COMMON=QCFG.common;
+  const frag=document.createDocumentFragment();
+  for(const fam of ALL_FAMS){
+    const det=document.createElement('details');det.className='taxfam';det.dataset.search=(fam+' '+famCommonOf(fam)).toLowerCase();
+    const cnt=SPECIES.filter(s=>s.family===fam).length;
+    const sum=document.createElement('summary');
+    sum.innerHTML='<label class="famchk"><input type="checkbox" class="fambox" checked/> <b>'+fam+'</b>'+(famCommonOf(fam)?' <span class="muted">\u00b7 '+famCommonOf(fam)+'</span>':'')+'</label><span class="cnt">'+cnt+'</span>';
+    det.appendChild(sum);
+    const body=document.createElement('div');body.className='taxgen';
+    for(const g of genForFam(fam)){const gc=SPECIES.filter(s=>s.family===fam&&genusOf(s.scientificName)===g).length;const lab=document.createElement('label');lab.className='genchk';lab.dataset.search=g.toLowerCase();lab.innerHTML='<input type="checkbox" class="genbox" data-gen="'+g+'" checked/> <span class="sci">'+g+'</span> <span class="muted">'+gc+'</span>';body.appendChild(lab)}
+    det.appendChild(body);
+    const fambox=sum.querySelector('.fambox');
+    sum.querySelector('.famchk').addEventListener('click',e=>e.stopPropagation());
+    fambox.addEventListener('change',()=>{const on=fambox.checked;if(on)QCFG.families.add(fam);else QCFG.families.delete(fam);body.querySelectorAll('.genbox').forEach(gb=>{gb.checked=on;const gn=gb.dataset.gen;if(on)QCFG.genera.add(gn);else QCFG.genera.delete(gn)});refreshSetupNote()});
+    body.querySelectorAll('.genbox').forEach(gb=>gb.addEventListener('change',()=>{const gn=gb.dataset.gen;if(gb.checked)QCFG.genera.add(gn);else QCFG.genera.delete(gn);const anyOn=[...body.querySelectorAll('.genbox')].some(x=>x.checked);fambox.checked=anyOn;if(anyOn)QCFG.families.add(fam);else QCFG.families.delete(fam);refreshSetupNote()}));
+    frag.appendChild(det);
+  }
+  $('taxaList').replaceChildren(frag);
+  $('taxaq').addEventListener('input',()=>{const t=$('taxaq').value.trim().toLowerCase();$('taxaList').querySelectorAll('.taxfam').forEach(det=>{let any=false;det.querySelectorAll('.genchk').forEach(l=>{const hit=!t||l.dataset.search.includes(t);l.classList.toggle('hidden',!hit);if(hit)any=true});const famHit=!t||det.dataset.search.includes(t)||any;det.classList.toggle('hidden',!famHit);if(t&&any)det.open=true;if(!t)det.open=false})});
+  $('allFamBtn').addEventListener('click',()=>{QCFG.families=new Set(ALL_FAMS);QCFG.genera=new Set(SPECIES.map(s=>genusOf(s.scientificName)));$('taxaList').querySelectorAll('input[type=checkbox]').forEach(c=>c.checked=true);refreshSetupNote()});
+  $('noFamBtn').addEventListener('click',()=>{QCFG.families=new Set();QCFG.genera=new Set();$('taxaList').querySelectorAll('input[type=checkbox]').forEach(c=>c.checked=false);refreshSetupNote()});
+  refreshSetupNote();
+}
+function startQuiz(){const inc=buildIncluded();if(!inc.length){$('startNote').textContent='No species match those filters \u2014 widen them.';return}MODE=QCFG.mode;USE_COMMON=QCFG.common;const p=PROMPTS[MODE];$('promptTitle').textContent=p.title;$('promptSub').textContent=p.sub;$('guessInput').placeholder=p.ph;quizActive=true;$('view-setup').classList.remove('on');$('view-quiz').classList.add('on');renderInstr(MODE);updateSetupSummary(inc);buildDeck(inc)}
+$('startBtn').addEventListener('click',startQuiz);
+$('setupBtn').addEventListener('click',()=>{quizActive=false;showView('quiz')});
+
+/* quiz events */
+$('checkBtn').addEventListener('click',()=>{if(state.resolved||state.confirmed){advance()}else if(state.revealed){confirmOrWarn()}else{checkAndReveal()}});
+$('revealBtn').addEventListener('click',reveal);
+$('backBtn').addEventListener('click',goBack);
+$('nextBtn').addEventListener('click',advance);
+$('shuffleBtn').addEventListener('click',()=>buildDeck(buildIncluded()));
+$('hintBtn').addEventListener('click',showHint);
+$('imgbox').addEventListener('click',()=>{if(qPool&&qPool.length>1)showQuizPhotoAt(qIdx+1,0)});
+function confirmOrWarn(){const f=currentFish();if(!f)return;const a=answersFor(f);if(a.accepted.has(normalizeName($('guessInput').value))){state.confirmed=true;setFeedback('ok','\u2713 Correct! Press \u2192 (or Enter) for the next.');updateAdvanceLabel()}else{setFeedback('warn','Type the answer shown to confirm, or press \u2192 to skip.')}}
+document.addEventListener('keydown',e=>{
+  if(!$('view-quiz').classList.contains('on'))return;      // keys only in quiz view
+  if(e.key==='ArrowLeft'){e.preventDefault();goBack()}
+  else if(e.key==='ArrowRight'){e.preventDefault();if(!state.done)advance()}
+  else if(e.key==='Enter'){e.preventDefault();if(state.done)return;if(state.resolved||state.confirmed){advance()}else if(state.revealed){confirmOrWarn()}else{checkAndReveal()}}
+});
+
+/* ---------------- GUIDE (gallery) ---------------- */
+let guideBuilt=false, gMode='count';
+const gRanked=[...SPECIES].sort((a,b)=>b.count-a.count||a.scientificName.localeCompare(b.scientificName));
+const gCards=gRanked.map((sp,i)=>{const common=famCommonOf(sp.family);const c=document.createElement('figure');c.className='gcard';c.dataset.binom=sp.scientificName.toLowerCase();c.dataset.family=sp.family.toLowerCase();c.dataset.common=common.toLowerCase();c.dataset.name=sp.scientificName;c.innerHTML=`<div class="gwrap" data-name="${sp.scientificName}" title="Tap to cycle"><img alt="${sp.scientificName}"/><span class="grank">#${i+1}</span><span class="gsrc"></span></div><figcaption class="gcap"><span class="gbinom">${sp.scientificName}</span><span class="gfam">${sp.family}${common?' · '+common:''}</span><span class="gtongan"></span><span class="gabund">n <b>${nf.format(sp.count)}</b></span></figcaption>`;return {sp,card:c}});
+function gSetImg(w,photo){const img=w.querySelector('img'),b=w.querySelector('.gsrc');if(!photo){img.src=PLACEHOLDER(w.dataset.name);b.textContent='no image';img.classList.add('show');return}img.onload=()=>img.classList.add('show');img.onerror=()=>{img.onerror=null;img.src=PLACEHOLDER(w.dataset.name);b.textContent='no image';img.classList.add('show')};img.src=photo.url;b.textContent=photo.source}
+const gio=new IntersectionObserver(es=>{for(const e of es){if(!e.isIntersecting)continue;const w=e.target;gio.unobserve(w);if(IMAGES[w.dataset.name]){gSetImg(w,{url:IMAGES[w.dataset.name],source:'Your photo'});continue}(async()=>{const i=await fetchINatUrls(w.dataset.name);let ph=i.length?{url:i[0],source:'iNaturalist'}:null;if(!ph){const wu=await fetchWikiUrl(w.dataset.name);if(wu)ph={url:wu,source:'Wikipedia'}}if(!ph){const f=await fetchFishbaseUrls(w.dataset.name);if(f.length)ph={url:f[0],source:'FishBase'}}gSetImg(w,ph)})().catch(()=>gSetImg(w,null))}},{rootMargin:'500px 0px'});
+function gLayoutCount(){const g=document.createElement('div');g.className='grid';gCards.forEach(c=>g.appendChild(c.card));$('gMain').replaceChildren(g)}
+function gLayoutFamily(){const wrap=document.createDocumentFragment();const fams=[];{const seen=new Set();for(const c of gCards)if(!seen.has(c.sp.family)){seen.add(c.sp.family);fams.push(c.sp.family)}}for(const fam of fams){const items=gCards.filter(c=>c.sp.family===fam);const gen=[];{const seen=new Set();for(const c of items){const gg=genusOf(c.sp.scientificName);if(!seen.has(gg)){seen.add(gg);gen.push(gg)}}}const sec=document.createElement('section');sec.className='gfamsec';sec.dataset.family=fam.toLowerCase();const common=famCommonOf(fam);sec.innerHTML=`<div class="plate"><span class="latin">${fam}</span>${common?`<span class="common">${common}</span>`:''}<span class="fmeta">${items.length} species · ${gen.length} ${gen.length>1?'genera':'genus'}</span></div>`;for(const gn of gen){const gc=items.filter(c=>genusOf(c.sp.scientificName)===gn);const gd=document.createElement('div');gd.className='ggenus';gd.innerHTML=`<p class="genus-h">${gn} <small>${gc.length}</small></p>`;const g=document.createElement('div');g.className='grid';gc.forEach(c=>g.appendChild(c.card));gd.appendChild(g);sec.appendChild(gd)}wrap.appendChild(sec)}$('gMain').replaceChildren(wrap)}
+function gApplyTongan(){for(const c of gCards){const el=c.card.querySelector('.gtongan');if(!el)continue;const r=resolveTongan(c.sp);if(r.tongan){el.replaceChildren();const lab=document.createElement('span');lab.className='tlab';lab.textContent='Tongan: ';const b=document.createElement('b');b.textContent=r.tongan;el.append(lab,b);if(r.level!=='species'){const t=document.createElement('span');t.className='lvltag';t.textContent=r.level;el.append(t)}el.style.display='';c.card.dataset.tongan=r.tongan.toLowerCase()}else{el.replaceChildren();el.style.display='none';c.card.dataset.tongan=''}}}
+function gRender(){if(gMode==='count')gLayoutCount();else gLayoutFamily();gApplyTongan();gFilter()}
+function gFilter(){const term=$('gq').value.trim().toLowerCase();let shown=0;document.querySelectorAll('.gcard').forEach(c=>{const hit=!term||c.dataset.binom.includes(term)||c.dataset.family.includes(term)||c.dataset.common.includes(term)||(c.dataset.tongan||'').includes(term);c.style.display=hit?'':'none';if(hit)shown++});document.querySelectorAll('.ggenus').forEach(g=>{g.style.display=[...g.querySelectorAll('.gcard')].some(c=>c.style.display!=='none')?'':'none'});document.querySelectorAll('.gfamsec').forEach(f=>{f.style.display=[...f.querySelectorAll('.gcard')].some(c=>c.style.display!=='none')?'':'none'});$('gNote').textContent=term?`${shown} of ${gCards.length} shown`:(gMode==='count'?`${gCards.length} species, most-recorded first`:`${gCards.length} species by family`)}
+function buildGuide(){if(guideBuilt)return;guideBuilt=true;gCards.forEach(c=>gio.observe(c.card.querySelector('.gwrap')));$('gMain').addEventListener('click',async ev=>{const w=ev.target.closest('.gwrap');if(!w)return;const name=w.dataset.name,b=w.querySelector('.gsrc'),img=w.querySelector('img');let pool=photoPools[name];if(!pool){b.textContent='…';pool=await buildPool(name);if(pool.length)photoPools[name]=pool}if(!pool||!pool.length){gSetImg(w,null);return}photoIdx[name]=((photoIdx[name]||0)+1)%pool.length;const p=pool[photoIdx[name]];img.classList.remove('show');setTimeout(()=>gSetImg(w,{url:p.url,source:p.source+` (${photoIdx[name]+1}/${pool.length})`}),100)});gRender()}
+$('gq').addEventListener('input',gFilter);
+$('gCount').addEventListener('click',()=>{if(gMode==='count')return;gMode='count';$('gCount').classList.add('on');$('gFamily').classList.remove('on');gRender()});
+$('gFamily').addEventListener('click',()=>{if(gMode==='family')return;gMode='family';$('gFamily').classList.add('on');$('gCount').classList.remove('on');gRender()});
+
+
+
+/* ---------------- instructions (EN / TO) ---------------- */
+const INSTR={
+ en:{
+  guide:"<b>Species guide.</b> Browse every recorded species with photos. Switch <b>Count</b> (most-recorded first) or <b>Family</b>, and search by species, genus or family. Tap a photo to cycle to another image.",
+  setup:"<b>Set up your quiz.</b> Pick a mode, then narrow the deck: drag the slider to drop the least-common species, and switch whole families or single genera on and off. Toggle whether English common names count. Press <b>Start quiz</b> when ready.",
+  species:"<b>Species quiz.</b> Look at the photo and type the full scientific name (genus + species), then press Enter. <b>&larr;</b> back · <b>&rarr;</b> skip · <b>Enter</b> checks &amp; reveals. Correct cards leave the deck; misses come back.",
+  family:"<b>Family quiz.</b> Type the family — English common names are accepted (e.g. “Surgeonfishes” for Acanthuridae). The species name is shown once you answer.",
+  genus:"<b>Genus quiz.</b> Type the genus (the first word of the scientific name). The full species is shown once you answer.",
+  tongan:"<b>Tongan quiz.</b> Type the Tongan name — the species, genus, family or English common name are all accepted too. Where a fish has no Tongan name it groups up to its genus or family, so the shown answer is that higher name; every species is still shown, with its scientific name and all accepted answers after you respond.",
+  settings:"<b>Settings — Tongan names.</b> Enter the common Tongan name for any species, genus or family. Blank or <code>NA</code> = none, so that fish groups up to the next level in the Tongan quiz. Species names beat genus, genus beats family. Export to keep your names safe."
+ },
+ to:{
+  guide:"<b>Tohi fakahinohino ika.</b> Vakaiʻi ʻa e ngaahi sipīsisi kotoa mo honau fakatātā. Liliu ʻa e <b>Count</b> (lahi taha ki muʻa) pe <b>Fāmili</b>, pea kumi ʻaki ʻa e sipīsisi, jēnusi pe fāmili. Lomiʻi ha fakatātā ke sio ki ha fakatātā kehe.",
+  setup:"<b>Teuteuʻi hoʻo sivi.</b> Fili ha founga (mode), pea fakasiʻisiʻi ʻa e ngaahi kaati: toho ʻa e slider ke toʻo ʻa e sipīsisi ʻoku siʻisiʻi hono lau, pea ki/tā ʻa e fāmili pe jēnusi. Fili pe ʻe tali ʻa e hingoa angamaheni faka-Pilitānia. Lomiʻi <b>Start quiz</b> ʻi hoʻo mateuteu.",
+  species:"<b>Sivi sipīsisi.</b> Sio ki he fakatātā pea tohi ʻa e hingoa fakasaienisi kakato (jēnusi mo e sipīsisi), pea lomiʻi ʻa e Enter. <b>&larr;</b> foki · <b>&rarr;</b> fakalaka · <b>Enter</b> ʻoku sivi mo fakahā. ʻE ʻalu ʻa e kaati totonu mei he faʻo; ʻe toe foki mai ʻa e ngaahi hala.",
+  family:"<b>Sivi fāmili.</b> Tohi ʻa e hingoa fāmili — ʻoku tali foki mo e hingoa angamaheni faka-Pilitānia (hangē “Surgeonfishes” ki he Acanthuridae). ʻE fakahā ʻa e hingoa sipīsisi hili hoʻo tali.",
+  genus:"<b>Sivi jēnusi.</b> Tohi ʻa e jēnusi (ko e ʻuluaki lea ʻo e hingoa fakasaienisi). ʻE fakahā ʻa e sipīsisi kakato hili hoʻo tali.",
+  tongan:"<b>Sivi hingoa faka-Tonga.</b> Tohi ʻa e hingoa faka-Tonga; ʻoku tali foki ʻa e hingoa fakasaienisi pe angamaheni faka-Pilitānia. Kapau ʻoku ʻikai ha hingoa faka-Tonga ʻo ha ika, ʻe fakataha ia ki hono jēnusi pe fāmili, ko ia ko e tali ko e hingoa māʻolunga ange — ka ʻe kei fakahā pē ʻa e sipīsisi kotoa, pea ʻe hā hono hingoa fakasaienisi hili hoʻo tali. Liliu ʻa e ngaahi hingoa ʻi he <b>Settings</b>.",
+  settings:"<b>Ngaahi setingi — hingoa faka-Tonga.</b> Tohi ʻa e hingoa faka-Tonga angamaheni ki ha sipīsisi, jēnusi pe fāmili. ʻAtā pe <code>NA</code> = ʻikai ha taha, ko ia ʻe fakataha ʻa e ika ki he tuʻunga hoko ʻi he sivi faka-Tonga. ʻOku tomuʻa ʻa e hingoa sipīsisi ʻi he jēnusi, mo e jēnusi ʻi he fāmili. Hiki (export) ke malu hoʻo ngaahi hingoa."
+ }
+};
+const TO_FLAG="Draft translation — please have a fluent Tongan speaker check it.";
+let LANG='en';
+function curInstrKey(){if($('view-guide').classList.contains('on'))return 'guide';const vs=$('view-settings');if(vs&&vs.classList.contains('on'))return 'settings';if($('view-setup').classList.contains('on'))return 'setup';return MODE}
+function renderInstr(view){const en=INSTR.en[view]||'';let html=`<div class="t">${en}</div>`;if(LANG==='to'){const to=INSTR.to[view]||'';html+=`<div class="to">${to}<span class="flag">${TO_FLAG}</span></div>`}$('instr').innerHTML=html}
+$('langBtn').addEventListener('click',()=>{LANG=LANG==='en'?'to':'en';$('langBtn').textContent=LANG==='en'?'lea faka-Tonga':'English';renderInstr(curInstrKey())});
+
+/* ---------------- navigation ---------------- */
+function showView(view){
+  const q=(view==='quiz');
+  $('view-setup').classList.toggle('on',q&&!quizActive);
+  $('view-quiz').classList.toggle('on',q&&quizActive);
+  $('view-guide').classList.toggle('on',view==='guide');
+  {const _vs=$('view-settings');if(_vs)_vs.classList.toggle('on',view==='settings');}
+  $('tabs').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.view===view));
+  renderInstr(q?(quizActive?MODE:'setup'):view);
+  if(q&&!quizActive){buildSetup()}
+  else if(view==='guide'){buildGuide();if(typeof gApplyTongan==='function')gApplyTongan();}
+  else if(view==='settings'){if(typeof buildSettings==='function')buildSettings();if(typeof buildImgList==='function')buildImgList();}
+}
+$('tabs').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.view)));
+
+$('foot').innerHTML="All "+SPECIES.length+" species from the Tonga Reef Fish UVC workbook (2017–2018), across "+(new Set(SPECIES.map(s=>s.family)).size)+" families. Tongan names are baked in. Photos load live from iNaturalist, Wikipedia &amp; FishBase (and any custom photos baked in) and belong to their contributors — verify before teaching.";
+
+/* init */
+showView('quiz');
+</script>
+</body>
+</html>
